@@ -30,11 +30,17 @@ class TrackerClient:
 
     def get_version(self):
         reply = self.ask("GET VERSION")
-        return reply[8:]
+        parts = reply.split()
+        if len(parts) != 2 or parts[0] != "VERSION":
+            raise ValueError(f"unexpected reply: {reply}")
+        return parts[1]
 
     def get_interval(self):
         reply = self.ask("GET INTERVAL")
-        return int(reply[9:])
+        parts = reply.split()
+        if len(parts) != 2 or parts[0] != "INTERVAL":
+            raise ValueError(f"unexpected reply: {reply}")
+        return int(parts[1])
 
     def set_interval(self, seconds):
         return self.ask(f"SET INTERVAL {seconds}")
