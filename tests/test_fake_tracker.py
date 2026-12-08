@@ -1,9 +1,6 @@
 import pytest
 from tracker.fake_tracker import FakeTracker
 
-@pytest.fixture
-def tracker():
-    return FakeTracker()
 
 
 def test_get_version(tracker):

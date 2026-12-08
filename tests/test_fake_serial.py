@@ -2,15 +2,7 @@ import pytest
 from tracker.fake_tracker import FakeTracker
 from tracker.fake_serial import FakeSerial
 
-@pytest.fixture
-def tracker():
-    return FakeTracker()
 
-@pytest.fixture
-def ser(tracker):
-    s = FakeSerial(tracker)
-    yield s          # ← the test runs here
-    s.close()        # ← runs AFTER the test, even if the test FAILED
 
 def test_write_returns_byte_count(ser):
     assert ser.write(b"GET VERSION\n") == 12
