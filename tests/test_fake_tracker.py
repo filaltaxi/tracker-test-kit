@@ -32,3 +32,10 @@ def test_unknown_command(tracker):
 def test_empty_command(tracker):
     assert tracker.handle("") == "ERROR UNKNOWN COMMAND"
     
+def test_a_changes_interval(tracker):
+    tracker.handle("SET INTERVAL 100")
+    assert tracker.handle("GET INTERVAL") == "INTERVAL 100"
+
+
+def test_b_sees_default(tracker):
+    assert tracker.handle("GET INTERVAL") == "INTERVAL 30"
